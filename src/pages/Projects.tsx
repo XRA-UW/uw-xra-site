@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ProjectCard from "@/components/ProjectCard";
@@ -15,6 +16,7 @@ import cseedLogo from "@/assets/cseed-logo-white.png";
 import { XraWordmark } from "@/components/Logo";
 import Countdown from "@/components/Countdown";
 import { useNow } from "@/hooks/use-now";
+import { DISCORD, EMAIL } from "@/data/hackathon";
 
 const EmptyNote = ({ children }: { children: ReactNode }) => (
   <div className="rounded-2xl border border-dashed border-white/15 bg-card/40 p-8 text-center">
@@ -27,12 +29,15 @@ const ProjectGroup = ({
   projects,
   emptyMessage,
   note,
+  trailing,
 }: {
   title: string;
   projects: Project[];
   /** A sentence, or a whole card, shown while there are no projects. */
   emptyMessage: ReactNode;
   note?: string;
+  /** Extra card appended to the grid, after the projects. */
+  trailing?: ReactNode;
 }) => (
   <section className="mb-14">
     <h2 className="mb-5 text-sm font-medium uppercase tracking-[0.25em] text-brand-green">
@@ -44,6 +49,7 @@ const ProjectGroup = ({
         {projects.map((project) => (
           <ProjectCard key={project.title} {...project} />
         ))}
+        {trailing}
       </div>
     ) : typeof emptyMessage === "string" ? (
       <EmptyNote>{emptyMessage}</EmptyNote>
@@ -102,6 +108,36 @@ const StartAProject = ({ now }: { now: number | null }) => (
   </div>
 );
 
+const inlineLink =
+  "font-medium text-foreground underline decoration-brand-green/60 underline-offset-4 transition-colors hover:text-brand-green";
+
+/* Closes the "In progress" grid, so a visitor with their own idea sees a way
+   in next to the projects already running. */
+const StartYourOwn = () => (
+  <div className="flex h-full flex-col justify-center rounded-2xl border border-dashed border-brand-green/40 bg-card/60 p-8">
+    <p className="mb-2 text-sm font-medium uppercase tracking-[0.2em] text-brand-green">
+      Have an idea?
+    </p>
+    <h3 className="mb-3 text-xl font-medium">Start your own project</h3>
+    <p className="font-light leading-relaxed text-muted-foreground">
+      Want to build something in XR? Talk to{" "}
+      <Link to="/people/" className={inlineLink}>
+        an officer
+      </Link>{" "}
+      and we'll help you shape the idea, find teammates and get headset access.
+      Reach us on the{" "}
+      <a href={DISCORD} target="_blank" rel="noopener noreferrer" className={inlineLink}>
+        XRA Discord
+      </a>{" "}
+      or at{" "}
+      <a href={`mailto:${EMAIL}`} className={inlineLink}>
+        {EMAIL}
+      </a>
+      .
+    </p>
+  </div>
+);
+
 const EMPTY_IN_PROGRESS =
   "Nothing running right now. New builds kick off through the quarter — they get announced in the Discord first.";
 
@@ -138,6 +174,7 @@ const Projects = () => {
               title="In progress"
               projects={currentProjects}
               emptyMessage={<InProgressEmpty />}
+              trailing={<StartYourOwn />}
             />
             <ProjectGroup
               title="Past projects"

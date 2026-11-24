@@ -7,11 +7,68 @@ export interface Project {
   tags?: string[];
   /** Optional link out: repo, itch.io page, demo video, write-up. */
   href?: string;
+  /** Recruiting details, shown for projects still building a team. */
+  lookingFor?: string;
+  commitment?: string;
+  /** How to reach the project lead. Entries without href render as text
+   *  (e.g. a Discord handle, which has no stable URL). */
+  contacts?: { label: string; href?: string }[];
 }
 
 /** Projects the club is actively building. Empty is a valid state — the
  *  section renders a "nothing running right now" card. */
-export const currentProjects: Project[] = [];
+export const currentProjects: Project[] = [
+  {
+    title: "REVA",
+    period: "Fall 2026 · from cseed Buildspace",
+    blurb:
+      "An AR app that rebuilds the original appearance of broken museum artifacts, such as sculptures, pottery and fossils, as 3D models. The prototype runs on the T. rex fossil at the Burke Museum, with hand-grab rotation, an information pop-up and a \"show true size\" button. Next up: image recognition, so the matching model appears when you look at the artifact through the headset, and an AI model to help generate the reconstructions.",
+    tags: ["Unity", "Quest 3", "Image recognition", "AI", "Burke Museum"],
+    href: "https://canva.link/85movk1jm95vrhc",
+    lookingFor:
+      "2–3 students with experience in at least one of 3D design, Unity or software development.",
+    commitment: "About 5 hours a week, with biweekly meetings (time TBD).",
+    contacts: [
+      { label: "selinaz7@uw.edu", href: "mailto:selinaz7@uw.edu" },
+      { label: "Discord: selinaz_50024" },
+    ],
+  },
+  {
+    title: "Traverse",
+    period: "Fall 2026 · from cseed Buildspace",
+    blurb:
+      "Traverse into a different universe: a website where artists display their own 2D artworks and 3D environments, or publish creative 3D interpretations of famous artworks. Visitors explore each artwork's world in a VR headset or with computer game controls. So far there is a demo site and one artwork taken from 2D to 3D to VR.",
+    tags: ["WebXR", "Quest 3", "Blender", "Digital art"],
+    href: "https://canva.link/7ibjhuale3ksu97",
+    lookingFor:
+      "Artists passionate about 2D art, 3D modeling or game design, with web development experience.",
+    commitment:
+      "About 2 hours a week, with biweekly meetings to work on artworks and the website together.",
+    contacts: [
+      { label: "yang12@uw.edu", href: "mailto:yang12@uw.edu" },
+      { label: "Instagram: @huaaxiaa", href: "https://www.instagram.com/huaaxiaa/" },
+    ],
+  },
+  {
+    title: "Hadden Cybernetics",
+    period: "Fall 2026 · from cseed Buildspace",
+    blurb:
+      "A new class of wearable gaming console that turns the real world into an extraction-style combat arena, with no infrastructure required. The visuals live on a wristband instead of on your face, leaving your imagination to fill in the gaps. The goal is to turn UW into the arena: every tree, door and vending machine becomes a lootable container, and other players on campus become the enemies whose loot you're after.",
+    tags: ["Wearable hardware", "Game design", "Off-the-shelf components"],
+    href: "https://youtu.be/uJqoFque8AY",
+    lookingFor:
+      "About six people, 1–2 per area, to iterate on game mechanics, story, gameplay and hardware: hardware tinkerers, software developers, industrial and UI designers, and game designers and illustrators.",
+    commitment:
+      "Flexible: about 5 hours a week if you're curious, 10 if you want to commit more.",
+    contacts: [
+      { label: "alvbogatyrev@gmail.com", href: "mailto:alvbogatyrev@gmail.com" },
+      {
+        label: "Instagram: @haddencybernetics",
+        href: "https://www.instagram.com/haddencybernetics/",
+      },
+    ],
+  },
+];
 
 /** Shipped/retired projects. Newest first. */
 export const pastProjects: Project[] = [
