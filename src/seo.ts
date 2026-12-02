@@ -81,19 +81,19 @@ export const ROUTE_META: RouteMeta[] = [
     path: "/hackathon/2027",
     title: "Bark to Reality 2027 | XRA at the University of Washington",
     description:
-      "Bark to Reality, XRA's one-day XR hackathon at the University of Washington, Saturday, January 30, 2027. Teams of 1 to 4, Apple Vision Pro and Meta Quest, headsets to check out.",
+      "Bark to Reality, XRA's one-day XR hackathon at the University of Washington, Saturday, February 20, 2027. Teams of 1 to 4, Apple Vision Pro and Meta Quest, headsets to check out.",
   },
   {
     path: "/hackathon/2027/mentors",
     title: "Mentor at Bark to Reality 2027 | XRA at the University of Washington",
     description:
-      "Mentor at Bark to Reality, XRA's January 2027 XR hackathon at the University of Washington: help student teams debug and refine XR projects during a shift. XR development experience required; a few judging spots may open.",
+      "Mentor at Bark to Reality, XRA's February 2027 XR hackathon at the University of Washington: help student teams debug and refine XR projects during a shift. XR development experience required; a few judging spots may open.",
   },
   {
     path: "/hackathon/2027/schedule",
     title: "Bark to Reality 2027 Schedule | XRA at the University of Washington",
     description:
-      "The draft schedule for Bark to Reality, XRA's one-day XR hackathon at the University of Washington on January 30, 2027: workshops, headset checkout, meals, judging, and the closing ceremony.",
+      "The draft schedule for Bark to Reality, XRA's one-day XR hackathon at the University of Washington on February 20, 2027: workshops, headset checkout, meals, judging, and the closing ceremony.",
   },
   {
     path: "/projects",

@@ -14,9 +14,9 @@ export const EVENT = {
   path: "/hackathon/2027",
   /* Decided October 2026. "Hack the AM" was the 2026 name; do not reuse it. */
   name: "Bark to Reality",
-  /* Moved from January 23 to January 30 in October 2026. Still the target
-     rather than locked in; confirm before anything is printed. */
-  date: "Saturday, January 30, 2027",
+  /* Moved from January 23 to January 30 in October 2026, then to February 20
+     in December 2026. Tentative: confirm before anything is printed. */
+  date: "Saturday, February 20, 2027",
   hours: "9 a.m. to 8:30 p.m.",
   location: "UW Seattle campus",
   teamSize: "Teams of 1 to 4",
@@ -25,7 +25,7 @@ export const EVENT = {
 /* End of the closing ceremony. The home page summary hides itself after this,
    so the front page never advertises a finished event. Keep in step with
    EVENT.date and EVENT.hours. */
-export const EVENT_ENDS = new Date("2027-01-30T20:30:00-08:00");
+export const EVENT_ENDS = new Date("2027-02-20T20:30:00-08:00");
 export const isEventUpcoming = () => new Date() < EVENT_ENDS;
 
 export const DISCORD = "https://discord.gg/4hvsCDhb5p";
@@ -56,7 +56,7 @@ export const REVEAL_AT = new Date(REVEAL_AT_MS);
    stay open without a published cutoff. */
 export const keyDates: [string, string][] = [
   [REVEAL_DATE, "Participant applications open, with tracks and partners announced (tentative)"],
-  ["January 30", "Hackathon day"],
+  ["February 20", "Hackathon day (tentative)"],
 ];
 
 export interface SponsorTier {
