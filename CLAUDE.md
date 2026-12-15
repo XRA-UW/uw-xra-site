@@ -25,7 +25,7 @@ bash ./scripts/deploy-uw.sh --dry-run  # build and list payload only
 
 ## Two deploy targets, one canonical
 
-- **Canonical:** `https://students.washington.edu/xra/`, deployed manually by `scripts/deploy-uw.sh` (sets `DEPLOY_PATH=xra` and `VITE_SITE_ORIGIN`, copies `deploy/htaccess` to `dist/.htaccess`, tar-over-SSH, never deletes remote files).
+- **Canonical:** `https://students.washington.edu/xra/`, deployed manually by `scripts/deploy-uw.sh` (sets `DEPLOY_PATH=xra` and `VITE_SITE_ORIGIN`, copies `deploy/htaccess` to `dist/.htaccess`, tar-over-SSH, never deletes remote files). Logs in as the deployer's personal NetID and runs `actas - xra`, because the xra Shared NetID cannot SSH in directly (UW-IT KB0038771).
 - **GitHub Pages:** every push to `main` runs `.github/workflows/deploy.yml`. Because this build is not the canonical host (`IS_CANONICAL_HOST` false in `src/seo.ts`), the prerenderer emits **redirect stubs** to the UW site instead of content. Pushing to `main` does not update the live content.
 - `vite.config.ts` reads `DEPLOY_PATH` as a bare path segment on purpose (Git Bash mangles values that look like POSIX paths). Do not change it to a leading-slash path.
 - `deploy/htaccess` holds the 301s from the old `hacktheam/` and `hack/` paths into `/xra/hackathon/2026/`. It uses anchored `RedirectMatch`, not `Redirect`, deliberately.

@@ -42,7 +42,7 @@ bash ./scripts/deploy-uw.sh            # build and upload
 bash ./scripts/deploy-uw.sh --dry-run  # build only and list what would be uploaded
 ```
 
-The script builds for the `/xra/` path, copies `deploy/htaccess` in as `.htaccess` (the 301 redirects for the old Hack the AM URLs), refuses to upload a build aimed at the wrong site, and uploads over SSH to `xra@vergil.u.washington.edu:~/public_html`, so you need that account's login. It never deletes files on the server.
+The script builds for the `/xra/` path, copies `deploy/htaccess` in as `.htaccess` (the 301 redirects for the old Hack the AM URLs), refuses to upload a build aimed at the wrong site, and uploads to `~/public_html` of the `xra` Shared NetID on vergil.u.washington.edu. Shared NetIDs can't SSH in directly, so the script asks for your personal NetID, logs in with it (password + 2FA) and switches with `actas - xra` ([UW-IT KB0038771](https://uwconnect.uw.edu/it?id=kb_article_view&sysparm_article=KB0038771)). Your NetID must be an owner or administrator of `xra` (set at https://uwnetid.washington.edu/manage/). Set `XRA_NETID` to skip the prompt. It never deletes files on the server.
 
 **GitHub Pages is not the live site.** Every push to `main` still runs `.github/workflows/deploy.yml`, but that build publishes only redirect pages that send each old `xra-uw.github.io/uw-xra-site/` URL to its UW equivalent. Pushing to `main` does not update the live content.
 

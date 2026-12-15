@@ -6,14 +6,26 @@
 #   ./scripts/deploy-uw.sh                 # build and upload
 #   ./scripts/deploy-uw.sh --dry-run       # build only, show what would go up
 #
-# Overridable:
-#   XRA_REMOTE      default xra@vergil.u.washington.edu
-#   XRA_REMOTE_DIR  default public_html   (relative to the account's home)
-#   XRA_SSH_KEY     path to a key, for unattended use from CI
+# Login: UW does not let Shared NetIDs (like xra) SSH in directly. An owner or
+# administrator of the xra Shared NetID logs in with their PERSONAL NetID
+# (password + 2FA) and the script switches to xra with `actas - xra`
+# (UW-IT KB0038771). Owners/admins are managed at
+# https://uwnetid.washington.edu/manage/ > xra > "Owners and Administrators".
 #
-# Upload is a tar stream over a single SSH connection, so interactive logins
-# prompt once rather than once per file, and rsync is not required (Git Bash
-# does not ship it). It extracts over the top and never deletes, so the
+# Overridable:
+#   XRA_NETID         your personal UW NetID (prompted for if unset)
+#   XRA_HOST          default vergil.u.washington.edu
+#   XRA_SHARED_NETID  default xra
+#   XRA_REMOTE_DIR    default public_html   (relative to xra's home)
+#   XRA_SSH_KEY       path to a key for your personal NetID login
+#   XRA_REMOTE        user@host to log in as DIRECTLY, skipping actas (only
+#                     for an account that is allowed to SSH in itself)
+#
+# Upload is a tar stream inside a single SSH connection, so you get one
+# password + 2FA prompt rather than one per file, and rsync is not required
+# (Git Bash does not ship it). Through actas the tarball is base64-encoded
+# into the shell script that actas runs, because actas reads that script
+# from stdin. It extracts over the top and never deletes, so the
 # existing hacktheam/ directory is left untouched. Old hashed assets from
 # previous builds accumulate harmlessly; clear them by hand if you care.
 #
@@ -41,13 +53,22 @@ if ! command -v npm >/dev/null 2>&1; then
   exit 1
 fi
 
-REMOTE="${XRA_REMOTE:-xra@vergil.u.washington.edu}"
+HOST="${XRA_HOST:-vergil.u.washington.edu}"
+SHARED="${XRA_SHARED_NETID:-xra}"
 REMOTE_DIR="${XRA_REMOTE_DIR:-public_html}"
+DIRECT_REMOTE="${XRA_REMOTE:-}"
+NETID="${XRA_NETID:-}"
 SSH_OPTS=()
 [ -n "${XRA_SSH_KEY:-}" ] && SSH_OPTS+=(-i "$XRA_SSH_KEY")
 
 DRY_RUN=0
 [ "${1:-}" = "--dry-run" ] && DRY_RUN=1
+
+# Ask up front so nobody waits through the build for the prompt.
+if [ "$DRY_RUN" = "0" ] && [ -z "$DIRECT_REMOTE" ] && [ -z "$NETID" ]; then
+  read -rp "Your personal UW NetID (must be an owner/admin of $SHARED): " NETID
+  [ -n "$NETID" ] || { echo "ERROR: no NetID given." >&2; exit 1; }
+fi
 
 cd "$(dirname "$0")/.."
 
@@ -75,10 +96,33 @@ if [ "$DRY_RUN" = "1" ]; then
 fi
 
 echo
-echo "==> Uploading to $REMOTE:~/$REMOTE_DIR"
-tar czf - -C dist . \
-  | ssh "${SSH_OPTS[@]}" "$REMOTE" \
-      "mkdir -p ~/$REMOTE_DIR && tar xzf - -C ~/$REMOTE_DIR && echo '    extracted ok'"
+if [ -n "$DIRECT_REMOTE" ]; then
+  echo "==> Uploading to $DIRECT_REMOTE:~/$REMOTE_DIR (direct login)"
+  tar czf - -C dist . \
+    | ssh "${SSH_OPTS[@]}" "$DIRECT_REMOTE" \
+        "mkdir -p ~/$REMOTE_DIR && tar xzf - -C ~/$REMOTE_DIR && echo '    extracted ok'"
+else
+  echo "==> Uploading to $SHARED:~/$REMOTE_DIR via $NETID@$HOST + actas"
+  echo "    Expect your password and a 2FA (Duo) prompt for $NETID."
+  # The script actas runs. It refuses to extract unless it is really running
+  # as the shared account, so a failed switch can never unpack the site into
+  # your personal home directory.
+  remote_script() {
+    cat <<EOF
+set -e
+if [ "\$(id -un)" != "$SHARED" ]; then
+  echo "ERROR: actas did not switch to $SHARED (running as \$(id -un)). Nothing extracted." >&2
+  exit 1
+fi
+mkdir -p ~/$REMOTE_DIR
+base64 -d <<'__XRA_PAYLOAD__' | tar xzf - -C ~/$REMOTE_DIR
+EOF
+    tar czf - -C dist . | base64
+    echo "__XRA_PAYLOAD__"
+    echo "echo \"    extracted ok as \$(id -un) into \$HOME/$REMOTE_DIR\""
+  }
+  remote_script | ssh "${SSH_OPTS[@]}" "$NETID@$HOST" "actas - $SHARED"
+fi
 
 echo
 echo "==> Done. Verify:"
