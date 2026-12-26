@@ -97,7 +97,7 @@ const HackathonMentors = () => (
         not only fix bugs. Projects are due at 6:30 p.m., so evening mentors
         can spend the last half hour of their shift with students over dinner.
         Mentoring ends when judging starts at 7 p.m. You are welcome to stay
-        through the closing ceremony at 8:30 p.m. to see the demos and meet
+        through the closing ceremony, which starts at 8:30 p.m., to see the demos and meet
         the students. Food is provided for mentors on shift. Between visits, questions come
         in through the mentor channel of the{" "}
         <a href={DISCORD} target="_blank" rel="noopener noreferrer" className={inlineLink}>
@@ -112,7 +112,7 @@ const HackathonMentors = () => (
       <div className={card}>
         <p className="max-w-3xl font-light leading-relaxed text-muted-foreground">
           Judging starts at 7 p.m., after projects are due at 6:30 p.m. We expect most judges to
-          come from our partners, so spots are limited. We may also invite a
+          come from our supporters, so spots are limited. We may also invite a
           few people with strong XR industry or research experience. If that
           sounds like you, mention it on the application and we will reach out
           if a spot opens. Anyone who both mentors and judges will not judge a

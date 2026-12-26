@@ -15,7 +15,7 @@ export const EVENT = {
   /* Moved from January 23 to January 30 in October 2026, then to February 20
      in December 2026. Tentative: confirm before anything is printed. */
   date: "Saturday, February 20, 2027",
-  hours: "9 a.m. to 8:30 p.m.",
+  hours: "9 a.m. to 9 p.m.",
   location: "UW Seattle campus",
   teamSize: "Teams of 1 to 4",
 };
@@ -23,7 +23,7 @@ export const EVENT = {
 /* End of the closing ceremony. The home page summary hides itself after this,
    so the front page never advertises a finished event. Keep in step with
    EVENT.date and EVENT.hours. */
-export const EVENT_ENDS = new Date("2027-02-20T20:30:00-08:00");
+export const EVENT_ENDS = new Date("2027-02-20T21:00:00-08:00");
 export const isEventUpcoming = () => new Date() < EVENT_ENDS;
 
 export const DISCORD = "https://discord.gg/4hvsCDhb5p";
@@ -77,7 +77,7 @@ export const keyDates: [string, string][] = [
   [APPLICATIONS_OPEN, "Participant applications open on Devpost (tentative)"],
   [APPLICATIONS_CLOSE, "Participant applications close (tentative)"],
   ["February 20", "Hackathon day (tentative)"],
-  [REVEAL_DATE ?? "Date to come", "Tracks and partners announced"],
+  [REVEAL_DATE ?? "Date to come", "Tracks and supporters announced"],
 ];
 
 export interface SponsorTier {
@@ -88,7 +88,10 @@ export interface SponsorTier {
   description: string;
 }
 
-/* Contributions are donations, not purchases: a partner is not buying a track,
+/* Visitors read "supporter", never "sponsor" or "partner" (December 2026); the
+   older words survive only in code names and the forwarding URLs.
+
+   Contributions are donations, not purchases: a supporter is not buying a track,
    an award, a table, or a logo. Describe what each gift helps students do, and
    keep any thanks (website, communications, the event itself) worded as
    something we may do, never as a benefit owed. Highest first; the logo wall

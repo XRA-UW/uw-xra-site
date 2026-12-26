@@ -20,7 +20,7 @@ const RevealCountdown = () => {
     <section className={`${card} md:p-10`}>
       <p className={sectionLabel}>{REVEAL_DATE ? `Planned for ${REVEAL_DATE}` : "Date to be announced"}</p>
       <h2 className="mb-3 text-2xl font-medium tracking-tight md:text-3xl">
-        Tracks and partners
+        Tracks and supporters
       </h2>
       <p className="mb-6 max-w-3xl font-light leading-relaxed text-muted-foreground">
         {applicationsStatus} Announcements land in the{" "}
@@ -30,7 +30,7 @@ const RevealCountdown = () => {
         first.
       </p>
       {counting && (
-        <Countdown to={revealAt} now={now} label="Tracks and partners revealed in" />
+        <Countdown to={revealAt} now={now} label="Tracks and supporters revealed in" />
       )}
     </section>
   );

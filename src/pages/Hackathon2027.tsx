@@ -36,10 +36,10 @@ const facts = [
 
 const audiences = [
   {
-    title: "Partners",
+    title: "Supporters",
     body: "Help about 150 UW students spend a full day building in XR. Contributions support tracks, student awards, project resources, and the event itself.",
     href: PARTNER_SITE,
-    cta: "Partnership levels",
+    cta: "Support levels",
   },
   {
     title: "Mentors",
@@ -174,7 +174,7 @@ const Hackathon2027 = () => (
     </section>
 
     <section>
-      <h2 className={sectionLabel}>Partners</h2>
+      <h2 className={sectionLabel}>Supporters</h2>
       <SponsorWall />
     </section>
 

@@ -28,7 +28,7 @@ const aims = [
   },
   {
     title: "Students meet industry",
-    body: "Partner companies bring platforms, tools, and challenges, and students show what they can build with them in a single day.",
+    body: "Supporting companies bring platforms, tools, and challenges, and students show what they can build with them in a single day.",
   },
 ];
 
@@ -37,7 +37,7 @@ const editions = [
     year: String(EVENT.year),
     status: "Upcoming",
     name: EVENT.name,
-    detail: `${EVENT.date}. Partnerships and mentoring are open now. ${applicationsStatus}`,
+    detail: `${EVENT.date}. Supporter and mentor sign-ups are open now. ${applicationsStatus}`,
     to: `${EVENT.path}/`,
     cta: `See ${EVENT.year}`,
     current: true,

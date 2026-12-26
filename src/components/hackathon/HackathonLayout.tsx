@@ -98,7 +98,7 @@ const HackathonLayout = ({ eyebrow, title, lead, actions, edition = true, childr
                     rel="noopener noreferrer"
                     className={`${tabClass} inline-flex items-center gap-1 text-foreground/70 hover:bg-white/5 hover:text-foreground`}
                   >
-                    Partners
+                    Supporters
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     <span className="sr-only">(opens in a new tab)</span>
                   </a>

@@ -321,7 +321,7 @@ const Hackathon2026 = () => {
                 </h2>
                 <p className="mb-6 max-w-3xl font-light leading-relaxed text-muted-foreground">
                   We are running an XR hackathon again, on {EVENT.date}.
-                  Partnership levels, mentoring, and the schedule are up
+                  Support levels, mentoring, and the schedule are up
                   now. {applicationsStatus}
                 </p>
                 <div>
