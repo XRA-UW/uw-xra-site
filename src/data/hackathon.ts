@@ -46,6 +46,11 @@ export const mentorContactHref =
   MENTOR_FORM_URL ??
   `mailto:${EMAIL}?subject=${encodeURIComponent(`Mentoring at ${EVENT.name}`)}`;
 
+/* When participant applications open. Split from REVEAL_DATE in December 2026,
+   when applications moved to December 31 without a new date for the tracks and
+   partners reveal. Label only: nothing opens or hides on this date. Tentative. */
+export const APPLICATIONS_OPEN = "December 31";
+
 export const REVEAL_AT = new Date(REVEAL_AT_MS);
 
 /* Public dates only. The internal timeline (merch, catering, card access,
@@ -55,7 +60,8 @@ export const REVEAL_AT = new Date(REVEAL_AT_MS);
    partner confirmation deadline was dropped in November 2026; partnerships
    stay open without a published cutoff. */
 export const keyDates: [string, string][] = [
-  [REVEAL_DATE, "Participant applications open, with tracks and partners announced (tentative)"],
+  [REVEAL_DATE, "Tracks and partners announced (tentative)"],
+  [APPLICATIONS_OPEN, "Participant applications open (tentative)"],
   ["February 20", "Hackathon day (tentative)"],
 ];
 

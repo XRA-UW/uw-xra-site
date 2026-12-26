@@ -1,4 +1,5 @@
-/* When the 2027 tracks and sponsors are announced and applications open.
+/* When the 2027 tracks and sponsors are announced. The applications date is
+   APPLICATIONS_OPEN in hackathon.ts.
 
    Imported by vite.config.ts as well as the site, so it must stay free of
    imports. The notes give only the date, so midnight Pacific is assumed; set

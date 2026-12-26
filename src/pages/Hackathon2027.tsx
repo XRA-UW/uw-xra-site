@@ -8,7 +8,7 @@ import HackathonLayout, {
 } from "@/components/hackathon/HackathonLayout";
 import SponsorWall from "@/components/hackathon/SponsorWall";
 import RevealCountdown from "@/components/hackathon/RevealCountdown";
-import { DISCORD, EVENT, PARTNER_SITE, REVEAL_DATE, keyDates, tracks } from "@/data/hackathon";
+import { APPLICATIONS_OPEN, DISCORD, EVENT, PARTNER_SITE, keyDates, tracks } from "@/data/hackathon";
 
 /* Overview of the 2027 edition. Written first for sponsors and the school,
    who see it before participants do: participant details land at the
@@ -39,7 +39,7 @@ const audiences = [
   },
   {
     title: "Participants",
-    body: `Applications open ${REVEAL_DATE}, with tracks and partners announced the same day. Join the Discord to hear first and to find a team.`,
+    body: `Applications open ${APPLICATIONS_OPEN}. Join the Discord to hear first and to find a team.`,
     to: `${EVENT.path}/schedule/`,
     cta: "See the day",
   },

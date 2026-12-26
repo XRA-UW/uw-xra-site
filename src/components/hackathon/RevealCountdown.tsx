@@ -1,10 +1,10 @@
 import Countdown from "@/components/Countdown";
 import { useNow } from "@/hooks/use-now";
-import { DISCORD, REVEAL_AT, REVEAL_DATE } from "@/data/hackathon";
+import { APPLICATIONS_OPEN, DISCORD, REVEAL_AT, REVEAL_DATE } from "@/data/hackathon";
 import { card, inlineLink, sectionLabel } from "@/components/hackathon/HackathonLayout";
 
-/* Counts down to the reveal (REVEAL_DATE), when tracks and sponsors are announced and
-   applications open. The site only changes when someone deploys, so at zero
+/* Counts down to the reveal (REVEAL_DATE), when tracks and sponsors are announced.
+   The site only changes when someone deploys, so at zero
    this does not claim the details are out: it settles on the date and points
    at the Discord, where announcements land first. */
 const RevealCountdown = () => {
@@ -20,7 +20,8 @@ const RevealCountdown = () => {
         Tracks and partners revealed
       </h2>
       <p className="mb-6 max-w-3xl font-light leading-relaxed text-muted-foreground">
-        Participant applications open the same day. Announcements land in the{" "}
+        Participant applications open {APPLICATIONS_OPEN}. Announcements land in
+        the{" "}
         <a href={DISCORD} target="_blank" rel="noopener noreferrer" className={inlineLink}>
           XRA Discord
         </a>{" "}
