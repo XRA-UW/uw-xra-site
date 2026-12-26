@@ -18,6 +18,11 @@ import {
   REVEAL_DATE,
   isEventUpcoming,
 } from "@/data/hackathon";
+import {
+  OFFICER_APPLICATION_DUE,
+  OFFICER_APPLICATION_FORM,
+  isOfficerApplicationOpen,
+} from "@/data/officer-application";
 
 /* The Allen School's public student-organizations page, deep-linked to our own
    entry. Deliberately not the 26-27 Google Sites page: that one is the
@@ -65,6 +70,7 @@ const pillars = [
 const Index = () => {
   const buildspaceOpen = isBuildspaceOpen();
   const hackathonUpcoming = isEventUpcoming();
+  const officerApplicationOpen = isOfficerApplicationOpen();
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-background">
@@ -130,6 +136,38 @@ const Index = () => {
           </div>
         </section>
 
+        {/* Associate officer application. Hides itself at the due date in
+            data/officer-application.ts. */}
+        {officerApplicationOpen && (
+          <section id="officer-application" className="container px-4 py-16">
+            <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-8 rounded-2xl border border-brand-green/30 bg-card p-8 shadow-[0_0_60px_hsl(var(--brand-green)/0.08)] md:flex-row md:items-center md:p-10">
+              <div>
+                <p className="mb-3 text-sm font-medium uppercase tracking-[0.25em] text-brand-green">
+                  Join the team · Applications open
+                </p>
+                <h2 className="mb-3 text-2xl font-medium tracking-tight md:text-4xl">
+                  Become an XRA associate officer
+                </h2>
+                <p className="max-w-xl font-light leading-relaxed text-muted-foreground">
+                  Help run XRA alongside the officer team. Apply by{" "}
+                  <span className="font-medium text-foreground">
+                    {OFFICER_APPLICATION_DUE?.label}
+                  </span>
+                  .
+                </p>
+              </div>
+              <a
+                href={OFFICER_APPLICATION_FORM}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-accent px-8 py-3 text-lg font-medium text-accent-foreground shadow-[0_8px_24px_hsl(var(--brand-green)/0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent/90 hover:shadow-[0_12px_44px_hsl(var(--brand-green)/0.45)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              >
+                Apply now
+                <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
+              </a>
+            </div>
+          </section>
+        )}
 
         {/* Hackathon summary. The home page only teases the event: details
             live on /hackathon/2027/, and the partner pitch is the design
