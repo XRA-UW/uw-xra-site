@@ -94,11 +94,10 @@ const HackathonMentors = () => (
       </div>
       <p className="mt-6 max-w-3xl font-light leading-relaxed text-muted-foreground">
         We expect mentors to walk around, mingle, and network with students,
-        not only fix bugs. Projects are due at 6:30 p.m., so evening mentors
-        can spend the last half hour of their shift with students over dinner.
-        Mentoring ends when judging starts at 7 p.m. You are welcome to stay
-        through the closing ceremony, which starts at 8:30 p.m., to see the demos and meet
-        the students. Food is provided for mentors on shift. Between visits, questions come
+        not only fix bugs. Evening mentors help teams until projects are due
+        at 6:30 p.m., then network with students over dinner and demos through
+        the closing ceremony. On an earlier shift? You are welcome to stay for
+        the evening too. Food is provided for mentors on shift. Between visits, questions come
         in through the mentor channel of the{" "}
         <a href={DISCORD} target="_blank" rel="noopener noreferrer" className={inlineLink}>
           XRA Discord

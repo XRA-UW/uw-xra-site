@@ -180,12 +180,12 @@ export const schedule: [string, string][] = [
 
 /* Named by part of day, with times as the secondary line. Not "Noon": under
    the UW editorial guide that means 12 p.m. exactly, not a 1 to 5 p.m. block.
-   Evening is shorter because it stops when judging starts at 7 p.m.; projects
-   are due at 6:30, so its last half hour is for meeting students. */
+   Evening runs past the 6:30 p.m. project deadline on purpose: after it,
+   mentors network with students over dinner and demos. */
 export const mentorShifts = [
   { name: "Morning", time: "9 a.m. to 1 p.m." },
   { name: "Afternoon", time: "1 to 5 p.m." },
-  { name: "Evening", time: "5 to 7 p.m." },
+  { name: "Evening", time: "5 to 9 p.m." },
 ];
 
 export const mentorDoes = [
