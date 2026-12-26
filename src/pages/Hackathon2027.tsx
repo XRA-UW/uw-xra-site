@@ -8,11 +8,20 @@ import HackathonLayout, {
 } from "@/components/hackathon/HackathonLayout";
 import SponsorWall from "@/components/hackathon/SponsorWall";
 import RevealCountdown from "@/components/hackathon/RevealCountdown";
-import { APPLICATIONS_OPEN, DISCORD, EVENT, PARTNER_SITE, keyDates, tracks } from "@/data/hackathon";
+import {
+  APPLY_URL,
+  DISCORD,
+  ELIGIBILITY,
+  EVENT,
+  PARTNER_SITE,
+  applicationsStatus,
+  keyDates,
+  tracks,
+} from "@/data/hackathon";
 
 /* Overview of the 2027 edition. Written first for sponsors and the school,
    who see it before participants do: participant details land at the
-   reveal (REVEAL_DATE). Event facts come from src/data/hackathon.ts; keep anything still
+   reveal (REVEAL in src/data/reveal.ts). Event facts come from src/data/hackathon.ts; keep anything still
    undecided out of the copy. /hackathon itself is the program page, and each
    edition, like /hackathon/2026, keeps its own year. */
 
@@ -20,6 +29,7 @@ import { APPLICATIONS_OPEN, DISCORD, EVENT, PARTNER_SITE, keyDates, tracks } fro
 const facts = [
   EVENT.hours,
   EVENT.teamSize,
+  ELIGIBILITY,
   "Headsets available to check out",
   "Apple Vision Pro and Meta Quest workshops",
 ];
@@ -39,7 +49,7 @@ const audiences = [
   },
   {
     title: "Participants",
-    body: `Applications open ${APPLICATIONS_OPEN}. Join the Discord to hear first and to find a team.`,
+    body: `${ELIGIBILITY}. ${applicationsStatus} Apply with a team or on your own, and join the Discord to hear first and find teammates.`,
     to: `${EVENT.path}/schedule/`,
     cta: "See the day",
   },
@@ -70,7 +80,19 @@ const Hackathon2027 = () => (
           ))}
         </ul>
         <div className="flex flex-col gap-4 sm:flex-row">
-          <a href={PARTNER_SITE} target="_blank" rel="noopener noreferrer" className={primaryButton}>
+          {/* Absent until APPLY_URL is set, then takes the primary style. */}
+          {APPLY_URL && (
+            <a href={APPLY_URL} target="_blank" rel="noopener noreferrer" className={primaryButton}>
+              Apply on Devpost
+              <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
+            </a>
+          )}
+          <a
+            href={PARTNER_SITE}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={APPLY_URL ? secondaryButton : primaryButton}
+          >
             Support the hackathon
             <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
           </a>

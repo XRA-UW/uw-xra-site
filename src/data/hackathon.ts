@@ -4,9 +4,7 @@
    Sourced from the fall 2026 planning meeting notes. Anything marked OPEN is
    still undecided; keep it off the pages until it is settled. */
 
-import { REVEAL_AT_MS, REVEAL_DATE } from "./reveal";
-
-export { REVEAL_DATE };
+import { REVEAL } from "./reveal";
 
 export const EVENT = {
   year: 2027,
@@ -46,12 +44,28 @@ export const mentorContactHref =
   MENTOR_FORM_URL ??
   `mailto:${EMAIL}?subject=${encodeURIComponent(`Mentoring at ${EVENT.name}`)}`;
 
-/* When participant applications open. Split from REVEAL_DATE in December 2026,
-   when applications moved to December 31 without a new date for the tracks and
-   partners reveal. Label only: nothing opens or hides on this date. Tentative. */
+/* Participant applications run on Devpost, December 31 to January 31 (December
+   19, 2026 planning meeting). Labels only: nothing opens or hides on these
+   dates. Tentative. */
 export const APPLICATIONS_OPEN = "December 31";
+export const APPLICATIONS_CLOSE = "January 31";
 
-export const REVEAL_AT = new Date(REVEAL_AT_MS);
+/* Null hides the Apply button and keeps the "applications open December 31"
+   wording. Once the Devpost page is published, set this to its public URL
+   (https://bark-to-reality-2027.devpost.com/): the button appears and the copy
+   switches to "open now". Set it back to null when applications close. */
+export const APPLY_URL: string | null = null;
+
+/** One sentence on applications, shared by every page that mentions them. */
+export const applicationsStatus = APPLY_URL
+  ? `Applications are open on Devpost until ${APPLICATIONS_CLOSE}.`
+  : `Applications open ${APPLICATIONS_OPEN} on Devpost and close ${APPLICATIONS_CLOSE}.`;
+
+/* From the December 2026 Devpost settings. */
+export const ELIGIBILITY = "Open to UW students 18 or older";
+
+/** Null while no reveal date is set; pages then say "to be announced". */
+export const REVEAL_DATE: string | null = REVEAL?.label ?? null;
 
 /* Public dates only. The internal timeline (merch, catering, card access,
    signage) belongs in the planning doc, not on the website. So does the
@@ -60,9 +74,10 @@ export const REVEAL_AT = new Date(REVEAL_AT_MS);
    partner confirmation deadline was dropped in November 2026; partnerships
    stay open without a published cutoff. */
 export const keyDates: [string, string][] = [
-  [REVEAL_DATE, "Tracks and partners announced (tentative)"],
-  [APPLICATIONS_OPEN, "Participant applications open (tentative)"],
+  [APPLICATIONS_OPEN, "Participant applications open on Devpost (tentative)"],
+  [APPLICATIONS_CLOSE, "Participant applications close (tentative)"],
   ["February 20", "Hackathon day (tentative)"],
+  [REVEAL_DATE ?? "Date to come", "Tracks and partners announced"],
 ];
 
 export interface SponsorTier {
@@ -113,7 +128,7 @@ export interface Sponsor {
   href?: string;
 }
 
-/* ── EMBARGOED until the reveal (REVEAL_DATE in ./reveal.ts) ──────────────
+/* ── EMBARGOED until the reveal (REVEAL in ./reveal.ts) ──────────────
    Rule: anything announced at the reveal (confirmed sponsors, tracks, track
    prizes) goes in an `embargoed*` array below and nowhere else. Never put it
    straight into page copy, a description in src/seo.ts, or an unguarded
@@ -122,8 +137,8 @@ export interface Sponsor {
    The site side is enforced: each public export below is gated on
    __REVEALED__, which a build made before the reveal compiles to false, so
    the arrays are dropped from the build entirely, not merely hidden. Preview
-   locally with `REVEAL=1 npm run dev`. On the reveal date, deploy after the
-   reveal time and the content appears.
+   locally with `REVEAL=1 npm run dev`. To reveal, set the date in REVEAL and
+   deploy after that time. While REVEAL is null, nothing is ever published.
 
    The repo side is not: XRA-UW/uw-xra-site is public, so anything pushed to
    GitHub is readable there. Keep embargoed edits on a local branch until
@@ -153,7 +168,8 @@ export const schedule: [string, string][] = [
   ["11 a.m.", "Headset checkout opens"],
   ["noon", "Lunch"],
   ["5 p.m.", "Dinner"],
-  ["7 p.m.", "Judging"],
+  /* Science-fair style, December 19, 2026. OPEN: demo slots and dinner time. */
+  ["7 p.m.", "Projects due, then judging: teams demo at their own stations, science-fair style"],
   ["8:30 p.m.", "Closing ceremony"],
 ];
 

@@ -13,7 +13,7 @@ const SponsorWall = () => {
         {/* The page already heads this section "Sponsors", so repeating the word
             here reads as "Sponsors Sponsors" once text is flattened, which is
             exactly what DubBot's repeated-word check scans. */}
-        <p className="mb-2 text-lg font-medium">Announced {REVEAL_DATE}</p>
+        <p className="mb-2 text-lg font-medium">{REVEAL_DATE ? `Announced ${REVEAL_DATE}` : "To be announced"}</p>
         <p className="mb-6 font-light text-muted-foreground">
           Partners who help make the event possible may be recognized here.
         </p>

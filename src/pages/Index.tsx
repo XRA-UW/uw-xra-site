@@ -13,9 +13,9 @@ import {
   isBuildspaceOpen,
 } from "@/data/buildspace";
 import {
-  APPLICATIONS_OPEN,
   EVENT,
   PARTNER_SITE,
+  applicationsStatus,
   isEventUpcoming,
 } from "@/data/hackathon";
 import {
@@ -185,8 +185,8 @@ const Index = () => {
               <p className="mb-8 max-w-2xl text-lg font-light leading-relaxed text-muted-foreground">
                 Our one-day XR hackathon on the {EVENT.location}. Teams of one
                 to four build headset apps for Apple Vision Pro and Meta Quest,
-                with workshops and mentors all day. Applications open{" "}
-                {APPLICATIONS_OPEN}.
+                with workshops and mentors all day.{" "}
+                {applicationsStatus}
               </p>
               <div className="flex flex-col gap-4 sm:flex-row">
                 <Link

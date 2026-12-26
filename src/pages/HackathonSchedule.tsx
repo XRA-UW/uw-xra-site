@@ -11,7 +11,7 @@ const HackathonSchedule = () => (
     lead={
       <p>
         {EVENT.hours} on the {EVENT.location}. Workshops in the morning, then
-        teams build until judging in the evening.
+        teams build until projects are due at 7 p.m.
       </p>
     }
   >

@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
-import { REVEAL_AT_MS } from "./src/data/reveal";
+import { REVEAL } from "./src/data/reveal";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -19,11 +19,12 @@ export default defineConfig(({ mode }) => ({
      Decided when the build runs, not in the browser: a build made before the
      reveal compiles __REVEALED__ to the literal false, so the embargoed data
      is dropped as dead code and never ships in the HTML or the JS bundle.
+     No reveal date (REVEAL is null) counts as before the reveal.
      REVEAL=1 forces a revealed build for previewing locally; never deploy one
      early. */
   define: {
     __REVEALED__: JSON.stringify(
-      process.env.REVEAL === "1" || Date.now() >= REVEAL_AT_MS,
+      process.env.REVEAL === "1" || (REVEAL !== null && Date.now() >= REVEAL.atMs),
     ),
   },
   server: {

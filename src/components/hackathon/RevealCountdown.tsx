@@ -1,9 +1,11 @@
 import Countdown from "@/components/Countdown";
 import { useNow } from "@/hooks/use-now";
-import { APPLICATIONS_OPEN, DISCORD, REVEAL_AT, REVEAL_DATE } from "@/data/hackathon";
+import { DISCORD, REVEAL_DATE, applicationsStatus } from "@/data/hackathon";
+import { REVEAL } from "@/data/reveal";
 import { card, inlineLink, sectionLabel } from "@/components/hackathon/HackathonLayout";
 
-/* Counts down to the reveal (REVEAL_DATE), when tracks and sponsors are announced.
+/* Counts down to the reveal (REVEAL), when tracks and sponsors are announced.
+   With no date set it says so and shows no countdown.
    The site only changes when someone deploys, so at zero
    this does not claim the details are out: it settles on the date and points
    at the Discord, where announcements land first. */
@@ -11,24 +13,24 @@ const RevealCountdown = () => {
   const now = useNow();
   /* A revealed build shows the tracks and sponsors themselves instead. */
   if (__REVEALED__) return null;
-  const counting = now !== null && now < REVEAL_AT.getTime();
+  const revealAt = REVEAL && new Date(REVEAL.atMs);
+  const counting = revealAt !== null && now !== null && now < revealAt.getTime();
 
   return (
     <section className={`${card} md:p-10`}>
-      <p className={sectionLabel}>Planned for {REVEAL_DATE}</p>
+      <p className={sectionLabel}>{REVEAL_DATE ? `Planned for ${REVEAL_DATE}` : "Date to be announced"}</p>
       <h2 className="mb-3 text-2xl font-medium tracking-tight md:text-3xl">
-        Tracks and partners revealed
+        Tracks and partners
       </h2>
       <p className="mb-6 max-w-3xl font-light leading-relaxed text-muted-foreground">
-        Participant applications open {APPLICATIONS_OPEN}. Announcements land in
-        the{" "}
+        {applicationsStatus} Announcements land in the{" "}
         <a href={DISCORD} target="_blank" rel="noopener noreferrer" className={inlineLink}>
           XRA Discord
         </a>{" "}
         first.
       </p>
       {counting && (
-        <Countdown to={REVEAL_AT} now={now} label="Tracks and partners revealed in" />
+        <Countdown to={revealAt} now={now} label="Tracks and partners revealed in" />
       )}
     </section>
   );
