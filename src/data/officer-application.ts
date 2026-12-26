@@ -10,7 +10,11 @@ export const OFFICER_APPLICATION_FORM =
    `at` hides the section, `label` is what the page shows: change them
    together. Null keeps the section off the site, so it can never be published
    without an end date. */
-export const OFFICER_APPLICATION_DUE: { at: Date; label: string } | null = null;
+export const OFFICER_APPLICATION_DUE: { at: Date; label: string } | null = {
+  // Only the day was given; end of day is assumed, so the label omits a time.
+  at: new Date("2027-01-08T23:59:00-08:00"),
+  label: "January 8",
+};
 
 export const isOfficerApplicationOpen = () =>
   OFFICER_APPLICATION_DUE !== null && new Date() < OFFICER_APPLICATION_DUE.at;
