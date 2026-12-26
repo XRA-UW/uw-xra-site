@@ -93,6 +93,9 @@ const HackathonMentors = () => (
         ))}
       </div>
       <p className="mt-6 max-w-3xl font-light leading-relaxed text-muted-foreground">
+        We expect mentors to walk around, mingle, and network with students,
+        not only fix bugs. Projects are due at 6:30 p.m., so evening mentors
+        can spend the last half hour of their shift with students over dinner.
         Mentoring ends when judging starts at 7 p.m. You are welcome to stay
         through the closing ceremony at 8:30 p.m. to see the demos and meet
         the students. Food is provided for mentors on shift. Between visits, questions come
@@ -108,7 +111,7 @@ const HackathonMentors = () => (
       <h2 className={sectionLabel}>Judging</h2>
       <div className={card}>
         <p className="max-w-3xl font-light leading-relaxed text-muted-foreground">
-          Judging starts at 7 p.m., when hacking ends. We expect most judges to
+          Judging starts at 7 p.m., after projects are due at 6:30 p.m. We expect most judges to
           come from our partners, so spots are limited. We may also invite a
           few people with strong XR industry or research experience. If that
           sounds like you, mention it on the application and we will reach out

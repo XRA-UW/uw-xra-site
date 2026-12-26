@@ -10,8 +10,9 @@ const HackathonSchedule = () => (
     title={`${EVENT.name} schedule`}
     lead={
       <p>
-        {EVENT.hours} on the {EVENT.location}. Workshops in the morning, then
-        teams build until projects are due at 7 p.m.
+        {EVENT.hours} on the {EVENT.location}. Workshops and
+        speakers run through lunch, and teams build until projects are due at
+        6:30 p.m.
       </p>
     }
   >
@@ -23,7 +24,7 @@ const HackathonSchedule = () => (
             key={time + item}
             className="flex flex-col gap-1 border-b border-white/10 px-6 py-4 last:border-b-0 sm:flex-row sm:items-center sm:gap-6"
           >
-            <span className="w-24 shrink-0 text-sm font-medium tabular-nums text-brand-green">{time}</span>
+            <span className="w-32 shrink-0 text-sm font-medium tabular-nums text-brand-green">{time}</span>
             <span className="font-light text-muted-foreground">{item}</span>
           </li>
         ))}

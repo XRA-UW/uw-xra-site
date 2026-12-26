@@ -24,7 +24,7 @@ const aims = [
   },
   {
     title: "Learn by building",
-    body: "Workshops open the day and mentors stay on the floor, so nobody has to arrive an expert. Good UX and clear product thinking count as much as code.",
+    body: "Workshops run during the day and mentors stay on the floor, so nobody has to arrive an expert. Good UX and clear product thinking count as much as code.",
   },
   {
     title: "Students meet industry",

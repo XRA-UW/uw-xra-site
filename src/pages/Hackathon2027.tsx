@@ -63,7 +63,7 @@ const Hackathon2027 = () => (
       <p>
         A one-day XR hackathon run by the Extended Reality Association at the
         University of Washington. Teams of one to four build useful apps for
-        headsets in a single day, with workshops in the morning and mentors on
+        headsets in a single day, with workshops through lunch and mentors on
         the floor throughout.
       </p>
     }

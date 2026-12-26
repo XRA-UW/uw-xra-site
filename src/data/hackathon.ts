@@ -163,19 +163,22 @@ export const tracks: Track[] = __REVEALED__ ? embargoedTracks : [];
 export const schedule: [string, string][] = [
   ["9 a.m.", "Arrive and demo headsets"],
   ["9:30 a.m.", "Opening ceremony"],
-  ["10 a.m.", "Apple Vision Pro and Meta Quest workshops, running at the same time"],
-  /* OPEN: may move to 10 a.m. so nobody rushes for a device. */
-  ["11 a.m.", "Headset checkout opens"],
-  ["noon", "Lunch"],
-  ["5 p.m.", "Dinner"],
-  /* Science-fair style, December 19, 2026. OPEN: demo slots and dinner time. */
-  ["7 p.m.", "Projects due, then judging: teams demo at their own stations, science-fair style"],
+  ["10 a.m.", "Headset checkout opens and teams start building"],
+  /* One block on purpose, so several workshops and speakers can run while
+     people eat when it suits them. OPEN: the hours are tentative. */
+  ["11 a.m. to 2 p.m.", "Workshops, speakers, and lunch: drop in and grab food whenever you like"],
+  /* Due before dinner so nobody has to choose between eating and submitting. */
+  ["6:30 p.m.", "Projects due"],
+  ["6:35 p.m.", "Dinner"],
+  /* OPEN: the length of each demo slot. */
+  ["7 p.m.", "Judging: teams demo at their own stations, science-fair style"],
   ["8:30 p.m.", "Closing ceremony"],
 ];
 
 /* Named by part of day, with times as the secondary line. Not "Noon": under
    the UW editorial guide that means 12 p.m. exactly, not a 1 to 5 p.m. block.
-   Evening is shorter because mentoring stops when judging starts at 7 p.m. */
+   Evening is shorter because it stops when judging starts at 7 p.m.; projects
+   are due at 6:30, so its last half hour is for meeting students. */
 export const mentorShifts = [
   { name: "Morning", time: "9 a.m. to 1 p.m." },
   { name: "Afternoon", time: "1 to 5 p.m." },
@@ -185,7 +188,7 @@ export const mentorShifts = [
 export const mentorDoes = [
   "Give feedback on ideas and demos",
   "Help teams debug and answer their questions",
-  "Walk the floor and check in with teams",
+  "Walk the floor, check in with teams, and get to know the students",
   "Answer questions in the mentor channel of the XRA Discord",
 ];
 
