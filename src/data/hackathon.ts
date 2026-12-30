@@ -44,13 +44,14 @@ export const mentorContactHref =
   MENTOR_FORM_URL ??
   `mailto:${EMAIL}?subject=${encodeURIComponent(`Mentoring at ${EVENT.name}`)}`;
 
-/* Participant applications run on Devpost, December 31 to January 31 (December
-   19, 2026 planning meeting). Labels only: nothing opens or hides on these
+/* Participant applications run on Devpost, January 4 to January 31. The opening
+   moved from December 31 on December 30, 2026, because the team was away over
+   winter break. Labels only: nothing opens or hides on these
    dates. Tentative. */
-export const APPLICATIONS_OPEN = "December 31";
+export const APPLICATIONS_OPEN = "January 4";
 export const APPLICATIONS_CLOSE = "January 31";
 
-/* Null hides the Apply button and keeps the "applications open December 31"
+/* Null hides the Apply button and keeps the "applications open January 4"
    wording. Once the Devpost page is published, set this to its public URL
    (https://bark-to-reality-2027.devpost.com/): the button appears and the copy
    switches to "open now". Set it back to null when applications close. */
